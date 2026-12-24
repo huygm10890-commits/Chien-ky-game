@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Long Hồn Chiến Ký — Idle Tam Quốc</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><div><span class="eyebrow">IDLE HERO RPG</span><h1>🐉 Long Hồn Chiến Ký</h1></div><div class="stats"><span>💰 <b id="gold">0</b></span><span>💎 <b id="gem">0</b></span><span>⚔️ <b id="power">0</b></span></div></header>
+  <main>
+    <section class="battle card-panel">
+      <div class="stage"><div class="wave">ẢI <b id="stage">1-1</b> · TỰ ĐỘNG</div><div class="enemy-avatar" id="enemyAvatar">👹</div><h2 id="enemy">Quái: Sơn Tặc Lv.1</h2><div class="hp-label">HP <span id="enemyHp">50</span>/<span id="enemyMaxHp">50</span></div><div class="bar"><div id="hpBar"></div></div><div class="damage-log" id="damageLog">Đội hình sẵn sàng!</div><button class="primary" id="attackBtn">⚔️ Khiêu chiến</button></div>
+      <div class="formation"><h3>Đội hình <small>(tối đa 5 tướng)</small></h3><div id="formationList" class="formation-grid"></div><p class="hint">Nhấn triệu hồi để chiêu mộ danh tướng mới.</p></div>
+    </section>
+    <section class="tabs"><button class="tab active" data-tab="heroes">Đội hình</button><button class="tab" data-tab="skills">Nâng cấp</button><button class="tab" data-tab="gacha">Chiêu mộ</button><button class="tab" data-tab="idle">Kho báu AFK</button><button class="tab" data-tab="admin">⚙️ Admin</button></section>
+    <section id="heroes" class="panel"><h3>Danh tướng</h3><div id="heroList" class="grid"></div></section>
+    <section id="skills" class="panel hidden"><h3>Quân đoàn & kỹ năng</h3><div id="skillList" class="grid"></div></section>
+    <section id="gacha" class="panel hidden"><h3>Chiêu mộ thần tướng</h3><p class="muted">Mỗi lần triệu hồi tiêu tốn 100 ngọc. Tỉ lệ: Thường 55% · Hiếm 30% · Sử thi 12% · Huyền thoại 3%</p><button class="primary" id="pullBtn">🔮 Triệu hồi 1 lần — 100 💎</button><div id="gachaResult" class="result"></div></section>
+    <section id="idle" class="panel hidden"><h3>Kho báu AFK</h3><p>Thu nhập: <b id="goldPerSec">0</b> vàng/giây</p><button class="primary" id="claimBtn">🎁 Nhận toàn bộ chiến lợi phẩm</button><p id="afkMsg" class="result"></p></section>
+    <section id="admin" class="panel hidden"><h3>⚙️ Bảng Admin (bản demo cục bộ)</h3><p class="muted">Công cụ này chỉ chạy trên trình duyệt hiện tại, chưa phải quyền Admin bảo mật cho game online.</p><div class="admin-form"><label>Loại vật phẩm<select id="adminItem"><option value="gold">💰 Vàng</option><option value="gem">💎 Ngọc</option><option value="power">⚔️ Lực chiến</option><option value="hero">🐉 Tướng ngẫu nhiên</option></select></label><label>Số lượng<input id="adminAmount" type="number" min="1" value="1000"></label><button class="primary" id="adminGrantBtn">🎁 Gửi vật phẩm</button></div><p id="adminMsg" class="result"></p></section>
+  </main>
+</div><script src="app.js"></script>
+</body></html>
